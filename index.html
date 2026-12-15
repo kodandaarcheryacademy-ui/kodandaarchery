@@ -49,6 +49,7 @@ p{margin:0 0 1em}
 .dark .kicker{color:var(--gold)}
 .stripe{height:6px;background:var(--stripe)}
 .center{text-align:center}.center .lead{margin-inline:auto}.center .kicker{justify-content:center}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* Buttons */
@@ -239,7 +240,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);backdro
 .world{background:var(--ink-2)}
 .world .wrap{position:relative}
 .tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin:30px 0 26px}
-.tab{background:none;border:0;color:rgba(255,255,255,.75);padding:10px 20px;border-radius:99px;font-weight:600;cursor:pointer}
+.tab{background:none;border:0;color:rgba(255,255,255,.75);padding:10px 18px;white-space:nowrap;border-radius:99px;font-weight:600;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--gold);color:var(--ink)}
 .panel[hidden]{display:none}
 .ev-list{display:grid;gap:14px}
@@ -268,7 +269,7 @@ a.ev:hover{border-color:rgba(245,184,25,.6);transform:translateX(4px)}
 .fed-links a{font-size:.85rem;color:#fff;text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px}
 .fed-links a:hover{border-color:var(--gold)}
 @media(max-width:900px){.news-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.news-grid{grid-template-columns:1fr}.ev{grid-template-columns:86px 1fr;gap:12px}.ev .date b{font-size:1.25rem}.ev .pill{grid-column:2;justify-self:start}}
+@media(max-width:600px){.tab{padding:9px 13px;font-size:.88rem}.news-grid{grid-template-columns:1fr}.ev{grid-template-columns:86px 1fr;gap:12px}.ev .date b{font-size:1.25rem}.ev .pill{grid-column:2;justify-self:start}}
 
 /* Why archery */
 .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
@@ -365,6 +366,43 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:.9rem}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Hero address */
+.hero-addr{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);text-decoration:none;color:rgba(255,255,255,.85);font-size:.9rem;max-width:560px}
+.hero-addr svg{width:20px;height:20px;flex:none;color:var(--gold);margin-top:2px}
+.hero-addr b{color:#fff}
+/* Venue */
+.venue{background:#fff}
+.venue-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:center}
+.vinfo{display:grid;gap:12px;margin-top:22px}
+.vinfo>*{display:flex;gap:14px;align-items:center;background:var(--paper);border-radius:14px;padding:14px 16px;text-decoration:none}
+.vinfo i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fff}
+.vinfo svg{width:21px;height:21px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vinfo small{display:block;color:var(--muted);font-size:.76rem}
+.vinfo b{color:var(--ink);font-weight:600;font-size:.95rem}
+.map-card{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:3px solid var(--green);background:#dde3ee}
+.map-card iframe{display:block;width:100%;height:440px;border:0}
+.map-tag{position:absolute;left:14px;bottom:14px;display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:8px 14px 8px 8px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.map-tag img{width:34px;height:auto}
+.map-tag b{display:block;font-size:.88rem;color:var(--ink)}
+.map-tag small{font-size:.74rem;color:var(--muted)}
+@media(max-width:900px){.venue-grid{grid-template-columns:1fr}.map-card iframe{height:320px}}
+/* Event filters + pathway */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters button{background:none;border:1px solid var(--line);color:rgba(255,255,255,.8);padding:7px 14px;border-radius:99px;font-size:.84rem;font-weight:600;cursor:pointer}
+.filters button[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.more{margin-top:16px}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:p}
+.path li{list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 16px;position:relative}
+.path li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--ink);font:italic 800 1.2rem var(--display);margin-bottom:12px}
+.path b{display:block;color:#fff;margin-bottom:4px}
+.path span{font-size:.86rem;color:var(--muted-d)}
+.org{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.org a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none}
+.org a:hover{border-color:var(--gold)}
+.org b{color:#fff;display:block;margin-bottom:4px}
+.org span{font-size:.88rem;color:var(--muted-d)}
+@media(max-width:900px){.path{grid-template-columns:1fr 1fr}.org{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -373,6 +411,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:.9rem}
   <div class="wrap">
     <span>🏹 <b>Admissions open</b><span class="tb-more"> · Free demo classes Dec 2026 – Jan 2027</span></span>
     <span class="tb-links">
+      <a href="#venue">📍 XLR8 Indoor Sports Arena, Kothanur</a>
       <a class="tel-enq" href="tel:+919019355572">+91 90193 55572</a>
       <a href="mailto:kodanda.archeryacademy@gmail.com">kodanda.archeryacademy@gmail.com</a>
     </span>
@@ -390,6 +429,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:.9rem}
       <a href="#coach">Coach</a>
       <a href="#programmes">Programmes</a>
       <a href="#schedule">Schedule</a>
+      <a href="#venue">Venue</a>
       <a href="#archery-world">Events &amp; News</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -432,6 +472,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:.9rem}
           WhatsApp Us
         </a>
       </div>
+      <a class="hero-addr" href="#venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span><b>XLR8 Indoor Sports Arena</b> · 1st Main Road, next to Southern Asia Bible College, Kothanur, Bengaluru 560077</span></a>
       <div class="countdown" id="countdown" aria-live="polite">
         <span class="lbl">Regular coaching starts in</span>
         <div class="cd"><b data-d>--</b><small>Days</small></div>
@@ -441,7 +482,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:.9rem}
     </div>
     <div class="hero-media reveal">
       <div class="photo"><img src="assets/hero.jpg" alt="Head coach Balaji B.S. drawing a compound bow at the range" width="879" height="900" fetchpriority="high"></div>
-      <div class="badge b1"><img src="assets/logo.jpg" alt="" width="54" height="54"><div><b>Kodanda</b><small>Archery Academy</small></div></div>
+      <div class="badge b1"><div><b>XLR8 Arena</b><small>Kothanur, Bengaluru</small></div></div>
       <div class="badge b2"><div><b>Ages 8+</b><small style="color:var(--ink)">All levels welcome</small></div></div>
     </div>
   </div>
@@ -616,9 +657,29 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:.9rem}
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="t-events" aria-controls="p-events" aria-selected="true">Upcoming</button>
       <button class="tab" role="tab" id="t-news" aria-controls="p-news" aria-selected="false" tabindex="-1">Latest news</button>
+      <button class="tab" role="tab" id="t-path" aria-controls="p-path" aria-selected="false" tabindex="-1">Pathway</button>
     </div>
-    <div class="panel" id="p-events" role="tabpanel" aria-labelledby="t-events"><div class="ev-list" id="events"></div></div>
+    <div class="panel" id="p-events" role="tabpanel" aria-labelledby="t-events">
+      <div class="filters" id="filters">
+        <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="acad">Academy</button><button aria-pressed="false" data-f="nat">India</button><button aria-pressed="false" data-f="intl">International</button>
+      </div>
+      <div class="ev-list" id="events"></div>
+      <button class="btn btn-ghost more" id="moreEv" hidden>Show full 2027 calendar</button>
+    </div>
     <div class="panel" id="p-news" role="tabpanel" aria-labelledby="t-news" hidden><div class="news-grid" id="news"></div></div>
+    <div class="panel" id="p-path" role="tabpanel" aria-labelledby="t-path" hidden>
+      <ol class="path">
+        <li><b>Academy training</b><span>Fundamentals, technique and fitness at Kodanda.</span></li>
+        <li><b>District &amp; state</b><span>First competitions, then state championships and Dasara sports.</span></li>
+        <li><b>National championships</b><span>Sub-junior, junior and senior nationals conducted under AAI.</span></li>
+        <li><b>Ranking &amp; trials</b><span>National ranking tournaments and selection trials for the Indian team.</span></li>
+        <li><b>International</b><span>Asia Cup, World Cup, Asian Games, World Championships and Olympics.</span></li>
+      </ol>
+      <div class="org">
+        <a href="https://www.indianarchery.org/" target="_blank" rel="noopener"><b>Archery Association of India ↗</b><span>India's national federation for archery, founded in 1973 and affiliated to World Archery. Runs national championships, ranking tournaments and the Archery Premier League.</span></a>
+        <a href="https://www.worldarchery.sport/" target="_blank" rel="noopener"><b>World Archery ↗</b><span>The international federation. Runs the Archery World Cup, World Championships and the Indoor World Series, and sets the rules of the sport.</span></a>
+      </div>
+    </div>
     <p class="updated" id="updated"></p>
     <div class="fed-links">
       <a href="https://www.indianarchery.org/" target="_blank" rel="noopener">Archery Association of India ↗</a>
@@ -670,6 +731,31 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:.9rem}
   </div>
 </section>
 
+<!-- VENUE -->
+<section id="venue" class="venue">
+  <div class="wrap venue-grid">
+    <div class="reveal">
+      <span class="kicker">Venue · In partnership with</span>
+      <h2>XLR8 Indoor Sports Arena</h2>
+      <p class="lead">All classes and free demos are held indoors at XLR8 Indoor Sports Arena in Kothanur, so training goes on in all weather.</p>
+      <div class="vinfo">
+        <div><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></i><span><small>Address</small><b>XLR8 Indoor Sports Arena, 1st Main Road, Next to Southern Asia Bible College, Kothanur, Bengaluru, Karnataka – 560077</b></span></div>
+        <div><i><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></i><span><small>Landmark</small><b>Next to Southern Asia Bible College, Kothanur</b></span></div>
+        <div><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span><small>Class timings (from 11 Jan 2027)</small><b>Mon, Wed &amp; Fri 5–7 PM · Sat &amp; Sun 3–6 PM</b></span></div>
+        <a href="tel:+919148936789"><i><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></i><span><small>XLR8 Arena phone</small><b>+91 91489 36789</b></span></a>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=XLR8+Indoor+Sports+Arena+Kothanur+Bengaluru+560077" target="_blank" rel="noopener">Get Directions</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=XLR8+Indoor+Sports+Arena+Kothanur+Bengaluru" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </div>
+    <div class="map-card reveal">
+      <iframe title="Map: XLR8 Indoor Sports Arena, Kothanur, Bengaluru" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=XLR8+Indoor+Sports+Arena,+Kothanur,+Bengaluru+560077&output=embed"></iframe>
+      <div class="map-tag"><img src="assets/xlr8.jpg" alt="XLR8 Indoor Sports Arena logo" width="40" height="56"><span><b>XLR8 Indoor Sports Arena</b><small>Kothanur, Bengaluru 560077</small></span></div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact" class="contact">
   <div class="wrap">
@@ -682,8 +768,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:.9rem}
         <a class="ccard tel-enq" href="tel:+919019355572"><i><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></i><span><small>Enquiries &amp; demo booking</small><b>+91 90193 55572</b></span></a>
         <a class="ccard wa wa-link" href="#" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.1-4.6A9 9 0 1 1 21 12Z"/></svg></i><span><small>WhatsApp</small><b class="wa-text">+91 70225 71420</b></span></a>
         <a class="ccard" href="mailto:kodanda.archeryacademy@gmail.com"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>Email</small><b>kodanda.archeryacademy@gmail.com</b></span></a>
-        <a class="ccard" href="https://www.google.com/maps/search/?api=1&query=XLR8+Indoor+Sports+Arena+Kothanur+Bengaluru" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></i><span><small>Venue · XLR8 Indoor Sports Arena (+91 91489 36789)</small><b>1st Main Road, Next to Southern Asia Bible College, Kothanur, Bengaluru – 560077</b></span></a>
-        <iframe class="map" title="Map to XLR8 Indoor Sports Arena, Kothanur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=XLR8+Indoor+Sports+Arena,+Kothanur,+Bengaluru+560077&output=embed"></iframe>
+        <a class="ccard" href="#venue"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></i><span><small>Venue</small><b>XLR8 Indoor Sports Arena, Kothanur, Bengaluru – 560077</b></span></a>
       </div>
 
       <form id="enquiry" class="reveal">
@@ -720,7 +805,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:.9rem}
 <footer>
   <div class="wrap foot">
     <div>
-      <a class="brand" href="#top"><img src="assets/emblem.jpg" alt="" width="66" height="48"><span><b>KODANDA</b><small style="color:var(--gold)">Archery Academy</small></span></a>
+      <a class="brand" href="#top"><span><b>KODANDA</b><small style="color:var(--gold)">Archery Academy</small></span></a>
       <p>Tradition in our roots. Precision in every shot. Archery coaching at XLR8 Indoor Sports Arena, Kothanur, Bengaluru.</p>
     </div>
     <div><h4>Academy</h4><ul><li><a href="#about">About</a></li><li><a href="#coach">Head coach</a></li><li><a href="#programmes">Programmes</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#" data-open-login>Student login</a></li></ul></div>
@@ -774,9 +859,16 @@ const UPDATED = "15 December 2026";
 const EVENTS = [
   {start:"2026-12-19", end:"2027-01-10", type:"acad", title:"Free demo classes", place:"XLR8 Indoor Sports Arena, Kothanur", note:"Weekends: 19, 20, 26, 27 Dec & 2, 3, 9, 10 Jan", url:"#demo"},
   {start:"2026-12-25", end:"2027-01-04", type:"nat", title:"Cherukuri Lenin-Volga National Archery Championship", place:"VIT-AP University, Amaravati, Andhra Pradesh", url:"https://www.uniindia.com/sports/sports-ap-archery/272727"},
-  {start:"2027-01-11", type:"acad", title:"Regular coaching begins", place:"Kodanda Archery Academy", note:"Weekday & weekend batches", url:"#schedule"},
-  {start:"2027-01-01", end:"2027-03-31", type:"intl", title:"Indoor Archery World Series continues", place:"Mexico, USA & France · Finals in Las Vegas", url:"https://www.worldarchery.sport/events/indoor/calendar", fuzzy:"Jan–Mar"},
-  {start:"2027-06-01", type:"intl", title:"Asia Cup 2027 – Leg 2 in New Delhi", place:"India hosts after 22 years", url:"https://www.newsonair.gov.in/india-to-host-asia-cup-archery-2027-second-leg-in-delhi-after-22-years", fuzzy:"2027"}
+  {start:"2027-01-11", type:"acad", title:"Regular coaching begins", place:"XLR8 Indoor Sports Arena, Kothanur", note:"Weekday & weekend batches", url:"#schedule"},
+  {start:"2027-03-14", type:"intl", title:"Indoor World Series Finals", place:"Las Vegas, USA · alongside The Vegas Shoot", url:"https://www.worldarchery.sport/events/indoor/calendar"},
+  {start:"2027-04-13", end:"2027-04-18", type:"intl", title:"Archery World Cup – Stage 1", place:"Shanghai, China", url:"https://www.worldarchery.sport/news/202517"},
+  {start:"2027-05-04", end:"2027-05-09", type:"intl", title:"Archery World Cup – Stage 2", place:"Antalya, Türkiye", url:"https://www.worldarchery.sport/news/202517"},
+  {start:"2027-06-08", end:"2027-06-13", type:"intl", title:"Archery World Cup – Stage 3", place:"Tijuana, Mexico", url:"https://www.worldarchery.sport/news/202517"},
+  {start:"2027-07-06", end:"2027-07-11", type:"intl", title:"Archery World Cup – Stage 4", place:"Madrid, Spain", url:"https://www.worldarchery.sport/news/202517"},
+  {start:"2027-09-20", end:"2027-09-27", type:"intl", title:"World Archery Championships", place:"Medellín, Colombia", url:"https://www.worldarchery.sport/news/202517"},
+  {start:"2027-12-30", type:"nat", fuzzy:"2027", title:"Asia Cup – Leg 2 in New Delhi", place:"First major international archery event in India in 22 years", url:"https://www.newsonair.gov.in/india-to-host-asia-cup-archery-2027-second-leg-in-delhi-after-22-years"},
+  {start:"2027-12-30", type:"intl", fuzzy:"2027", title:"World Archery Youth Championships", place:"Antalya, Türkiye", url:"https://worldarchery.sport/about-us/corporate/event-hosting"},
+  {start:"2027-12-30", type:"intl", fuzzy:"2027", title:"World Archery Para Championships", place:"Canberra, Australia", url:"https://worldarchery.sport/about-us/corporate/event-hosting"}
 ];
 const NEWS = [
   {date:"13 Dec 2026", src:"World Archery", title:"Singapore hosts its first Indoor World Series stage", text:"A maiden title and strong Korean scores headline the new Singapore indoor event.", url:"https://www.worldarchery.sport/news/202747/tsybikzhapov-secures-maiden-title-holds-korean-challenge-singapore-indoor-world-series"},
@@ -833,17 +925,28 @@ $$(".day").forEach(d => {
 /* Events & news */
 const fmt = (s, o) => new Date(s+"T00:00:00").toLocaleDateString("en-IN", o);
 const label = {acad:"Academy", nat:"India", intl:"International"};
-const evs = EVENTS.filter(e => new Date((e.end||e.start)+"T23:59:59") >= today).sort((a,b) => a.start.localeCompare(b.start));
-$("#events").innerHTML = evs.map(e => {
-  const ext = !e.url.startsWith("#");
-  const dm = d => fmt(d,{day:"numeric",month:"short"});
-  const day = e.fuzzy ? e.fuzzy : dm(e.start);
-  const mon = e.fuzzy ? "" : (e.end ? "to " + dm(e.end) : fmt(e.start,{year:"numeric"}));
-  return `<a class="ev" href="${e.url}" ${ext ? 'target="_blank" rel="noopener"' : ''}>
-    <div class="date"><b>${day}</b><small>${mon}</small></div>
-    <div><h3>${e.title}${ext ? " ↗" : ""}</h3><p>${e.place}${e.note ? " · " + e.note : ""}</p></div>
-    <span class="pill ${e.type}">${label[e.type]}</span></a>`;
-}).join("");
+const upcoming = EVENTS.filter(e => new Date((e.end||e.start)+"T23:59:59") >= today).sort((a,b) => a.start.localeCompare(b.start));
+let filt = "all", showAll = false;
+function renderEvents(){
+  const list = upcoming.filter(e => filt === "all" || e.type === filt);
+  const shown = showAll ? list : list.slice(0, 6);
+  $("#moreEv").hidden = showAll || list.length <= 6;
+  $("#events").innerHTML = shown.map(e => {
+    const ext = !e.url.startsWith("#");
+    const dm = d => fmt(d,{day:"numeric",month:"short"});
+    const day = e.fuzzy ? e.fuzzy : dm(e.start);
+    const mon = e.fuzzy ? "Date TBC" : (e.end ? "to " + dm(e.end) : fmt(e.start,{year:"numeric"}));
+    return `<a class="ev" href="${e.url}" ${ext ? 'target="_blank" rel="noopener"' : ''}>
+      <div class="date"><b>${day}</b><small>${mon}</small></div>
+      <div><h3>${e.title}${ext ? " ↗" : ""}</h3><p>${e.place}${e.note ? " · " + e.note : ""}</p></div>
+      <span class="pill ${e.type}">${label[e.type]}</span></a>`;
+  }).join("");
+}
+renderEvents();
+$$("#filters button").forEach(b => b.addEventListener("click", () => {
+  filt = b.dataset.f; $$("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderEvents();
+}));
+$("#moreEv").addEventListener("click", () => { showAll = true; renderEvents(); });
 $("#news").innerHTML = NEWS.map(n => `<a class="news" href="${n.url}" target="_blank" rel="noopener"><div class="band"></div>
   <div class="news-body"><small>${n.date}</small><h3>${n.title}</h3><p>${n.text}</p>
   <div class="src"><span>${n.src}</span><span>Read ↗</span></div></div></a>`).join("");
